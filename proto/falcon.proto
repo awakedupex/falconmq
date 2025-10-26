@@ -1,0 +1,34 @@
+syntax = "proto3";
+package falcon;
+option go_package = "github.com/awakedupex/falconmq/proto;proto";
+
+service Broker {
+  rpc Publish(PublishReq) returns (PublishResp);
+  rpc Fetch(FetchReq) returns (FetchResp);
+}
+
+message PublishReq {
+  string topic = 1;
+  bytes key = 2;
+  bytes payload = 3;
+}
+message PublishResp {
+  int64 offset = 1;
+  bool success = 2;
+  string err = 3;
+}
+message FetchReq {
+  string topic = 1;
+  int32 partition = 2;
+  int64 offset = 3;
+  int32 max_bytes = 4;
+}
+message Message {
+  int64 offset = 1;
+  bytes key = 2;
+  bytes payload = 3;
+}
+message FetchResp {
+  repeated Message messages = 1;
+  string err = 2;
+}
