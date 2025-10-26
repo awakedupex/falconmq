@@ -1,0 +1,6 @@
+/bin
+/vendor
+*.log
+*.tmp
+*.out
+.DS_Store
